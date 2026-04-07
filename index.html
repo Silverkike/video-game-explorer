@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Game Explorer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="logo">Video Game Explorer</div>
+        <nav class="main-nav">
+            <button id="favoritesToggle" class="nav-btn">Favorites</button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Discover games</span>
+                <h1>Explore trending games, watch trailers, and save your favorites.</h1>
+                <p>Search titles, filter by genre, and build a personal game list with ease.</p>
+            </div>
+
+            <div class="search-panel">
+                <input id="searchInput" type="search" placeholder="Search games by name..." aria-label="Search games">
+                <button id="searchButton" class="btn">Search</button>
+            </div>
+        </section>
+
+        <section class="filters">
+            <div class="section-header">
+                <h2>Filter by genre</h2>
+            </div>
+            <div id="genreFilters" class="genre-buttons"></div>
+        </section>
+
+        <section class="game-list-section">
+            <div class="section-header">
+                <h2>Popular Games</h2>
+                <span id="loadingMessage" class="loading-text">Loading games...</span>
+            </div>
+            <div id="gameList" class="game-grid"></div>
+        </section>
+
+        <section id="detailView" class="detail-view hidden">
+            <button id="closeDetail" class="close-btn" aria-label="Close game details">×</button>
+            <div id="detailContent" class="detail-content"></div>
+        </section>
+
+        <section id="favoritesSection" class="favorites-section hidden">
+            <div class="section-header">
+                <h2>Saved Favorites</h2>
+                <button id="closeFavorites" class="close-btn">Close</button>
+            </div>
+            <div id="favoritesList" class="favorites-grid"></div>
+        </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
