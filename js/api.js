@@ -1,8 +1,10 @@
 const BASE_URL = 'https://api.rawg.io/api';
 const API_KEY = '4ad45cec798b422fa0fc396dc487cc34';
+const YOUTUBE_BASE_URL = 'https://www.googleapis.com/youtube/v3/search';
+const YOUTUBE_API_KEY = 'AIzaSyC81-k8DYwSaGnmGPfg9iamrFdTWt29HcM';
 
 // This module is responsible for all external data requests.
-// Replace YOUR_RAWG_API_KEY with your own RAWG API key.
+// RAWG is the primary data source, and YouTube is the second external API.
 
 function buildUrl(path, params = {}) {
     const url = new URL(`${BASE_URL}/${path}`);
@@ -23,6 +25,23 @@ async function fetchRawgResource(path, params = {}) {
     const response = await fetch(url);
     if (!response.ok) {
         throw new Error(`RAWG API request failed: ${response.status}`);
+    }
+
+    return response.json();
+}
+
+async function fetchYoutubeResource(params = {}) {
+    const url = new URL(YOUTUBE_BASE_URL);
+    url.searchParams.set('key', YOUTUBE_API_KEY);
+    Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null && value !== '') {
+            url.searchParams.set(key, value);
+        }
+    });
+
+    const response = await fetch(url.toString());
+    if (!response.ok) {
+        throw new Error(`YouTube API request failed: ${response.status}`);
     }
 
     return response.json();
@@ -59,7 +78,15 @@ export async function fetchGenres() {
 }
 
 export async function fetchYoutubeTrailers(query) {
-    return [];
+    const searchQuery = `${query} trailer`;
+    const data = await fetchYoutubeResource({
+        part: 'snippet',
+        q: searchQuery,
+        type: 'video',
+        maxResults: 3,
+    });
+
+    return data.items ?? [];
 }
 
 export { buildUrl, fetchRawgResource };

@@ -1,7 +1,7 @@
 import { initFavorites, showFavoritesPanel } from './favorites.js';
-import { initFilters, renderGenres } from './filters.js';
-import { initGames, renderGameCards, renderLoading, renderError } from './games.js';
-import { fetchPopularGames, fetchGenres } from './api.js';
+import { initFilters, renderGenres, bindGenreSelection } from './filters.js';
+import { initGames, bindGameCardClicks, renderGameCards, renderLoading, renderError, showGameDetail } from './games.js';
+import { fetchPopularGames, fetchGenres, fetchGameDetails } from './api.js';
 import { qs } from './utils.js';
 
 const searchInput = qs('#searchInput');
@@ -16,6 +16,20 @@ function bindUiEvents() {
 
     favoritesToggle.addEventListener('click', () => {
         showFavoritesPanel();
+    });
+
+    bindGenreSelection(genreId => {
+        console.log('Genre selected:', genreId);
+    });
+
+    bindGameCardClicks(async gameId => {
+        try {
+            const game = await fetchGameDetails(gameId);
+            showGameDetail(game);
+        } catch (error) {
+            console.error('Failed to load game details:', error);
+            renderError('Unable to load game details.');
+        }
     });
 }
 

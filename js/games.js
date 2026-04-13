@@ -5,10 +5,23 @@ const detailView = qs('#detailView');
 const detailContent = qs('#detailContent');
 const closeDetail = qs('#closeDetail');
 
+let onCardSelect = null;
+
 // This module renders game cards, loading state, and the detail panel.
 export function initGames() {
     renderLoading('Game list will appear here once the RAWG API is connected.');
     bindDetailEvents();
+}
+
+export function bindGameCardClicks(callback) {
+    onCardSelect = callback;
+    gameList?.addEventListener('click', event => {
+        const card = event.target.closest('.game-card');
+        if (!card) return;
+        const gameId = card.dataset.gameId;
+        if (!gameId) return;
+        onCardSelect?.(gameId);
+    });
 }
 
 export function renderLoading(message) {
