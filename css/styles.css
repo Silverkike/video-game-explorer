@@ -602,3 +602,65 @@ button {
         align-items: flex-start;
     }
 }
+
+/* Footer Styles */
+.site-footer {
+    background-color: #0f172a;
+    /* Darker, distinct background */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+    /* Subtle shadow for depth */
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.footer-left p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+    color: var(--text);
+    /* Light text for good contrast */
+}
+
+.footer-right {
+    display: flex;
+    gap: 1.5rem;
+    /* Even spacing */
+}
+
+.footer-right a {
+    display: inline-block;
+    transition: all 0.2s ease;
+    /* Smooth transition */
+}
+
+.footer-right a:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+    /* Slight opacity on hover */
+}
+
+.footer-right img {
+    width: 28px;
+    height: 28px;
+    filter: brightness(0) invert(1);
+    /* Make SVG icons white */
+}
+
+/* Mobile Footer */
+@media (max-width: 768px) {
+    .site-footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+        padding: 1.5rem 1rem;
+    }
+
+    .footer-right {
+        justify-content: center;
+        gap: 2rem;
+        /* More spacing on mobile */
+    }
+}
