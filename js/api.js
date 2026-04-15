@@ -1,14 +1,15 @@
+import { RAWG_API_KEY, YOUTUBE_API_KEY } from './config.js';
+
 const BASE_URL = 'https://api.rawg.io/api';
-const API_KEY = '4ad45cec798b422fa0fc396dc487cc34';
 const YOUTUBE_BASE_URL = 'https://www.googleapis.com/youtube/v3/search';
-const YOUTUBE_API_KEY = 'AIzaSyC81-k8DYwSaGnmGPfg9iamrFdTWt29HcM';
 
 // This module is responsible for all external data requests.
 // RAWG is the primary data source, and YouTube is the second external API.
+// API keys are imported from config.js for better code organization.
 
 function buildUrl(path, params = {}) {
     const url = new URL(`${BASE_URL}/${path}`);
-    url.searchParams.set('key', API_KEY);
+    url.searchParams.set('key', RAWG_API_KEY);
 
     Object.entries(params).forEach(([key, value]) => {
         if (value !== undefined && value !== null && value !== '') {
@@ -77,16 +78,37 @@ export async function fetchGenres() {
     return data.results ?? [];
 }
 
-export async function fetchYoutubeTrailers(query) {
-    const searchQuery = `${query} trailer`;
+export async function fetchYoutubeTrailers(gameName) {
+    if (!gameName) return [];
+
+    const searchQuery = `${gameName} official trailer game`;
     const data = await fetchYoutubeResource({
         part: 'snippet',
         q: searchQuery,
         type: 'video',
-        maxResults: 3,
+        maxResults: 5,
     });
 
-    return data.items ?? [];
+    const items = data.items ?? [];
+
+    // Filter for videos where title includes the game name (case insensitive)
+    const gameNameLower = gameName.toLowerCase();
+    const filtered = items.filter(item =>
+        item.snippet.title.toLowerCase().includes(gameNameLower)
+    );
+
+    // Return filtered results or fallback to first result
+    return filtered.length > 0 ? filtered : items.slice(0, 1);
+}
+
+export async function fetchGamesByGenre(genreId) {
+    const data = await fetchRawgResource('games', {
+        genres: genreId,
+        ordering: '-rating',
+        page_size: 12,
+    });
+
+    return data.results ?? [];
 }
 
 export { buildUrl, fetchRawgResource };
